@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinBase Help Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f7;color:#172c3a;font:16px/1.55 system-ui,sans-serif}header{background:#10374a;color:white;padding:24px max(5vw,20px)}header small{letter-spacing:.16em;color:#9ce1d5}h1{margin:4px 0;font-size:30px}main{max-width:900px;margin:24px auto;padding:0 18px}.panel{background:white;border:1px solid #d4e0e7;border-radius:16px;padding:22px;box-shadow:0 6px 22px #17344b0b}h2{font-size:21px;margin:0 0 6px}p{margin:6px 0 14px}.muted{color:#526a79;font-size:14px}.examples{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{cursor:pointer;border:1px solid #b6cbd5;border-radius:10px;background:#f4f9fb;color:#164359;padding:9px 13px;font:inherit}button:hover{background:#dceef1}form{display:flex;gap:8px;margin-top:16px}input{flex:1;min-width:0;border:1px solid #a9bfcb;border-radius:10px;padding:12px;font:inherit}button.primary{background:#087d77;color:white;border:0}article{border-top:1px solid #dce6eb;margin-top:18px;padding-top:16px}.question{font-weight:650;color:#11615e}.answer{white-space:pre-wrap;overflow-wrap:anywhere}details{background:#f1f6f8;border-radius:9px;padding:10px;margin:8px 0}summary{cursor:pointer;font-size:14px;font-weight:600}footer{font-size:13px;color:#526a79;margin:16px 0}
+</style></head><body><header><small>FINBASE / CUSTOMER SUPPORT</small><h1>Policy Help Desk</h1><div>Answers from the provided policy library</div></header>
+<main><section class="panel"><h2>Ask a financial policy question</h2><p class="muted">Explore loans, deposits, cards, payments and savings. Open the references to check the original context.</p>
+<div class="examples" id="examples"></div><div id="chat" aria-live="polite"></div>
+<form id="form"><input id="q" maxlength="1000" required placeholder="Type your question…" aria-label="Your question"><button class="primary" id="send">Ask</button></form>
+</section><footer>Policy information only. Answers may be incomplete. Verify important decisions with the source document.</footer></main>
+<script>
+const examples=["What is the minimum age for a personal loan?","What is the daily UPI limit?","How much interest is paid if an FD is closed within 7 days?"];
+const chat=document.getElementById("chat"),q=document.getElementById("q"),send=document.getElementById("send");
+let previous="";
+for(const text of examples){const b=document.createElement("button");b.textContent=text;b.onclick=()=>{q.value=text;q.focus()};document.getElementById("examples").append(b)}
+document.getElementById("form").onsubmit=async e=>{e.preventDefault();const question=q.value.trim();if(!question)return;q.value="";send.disabled=true;
+const article=document.createElement("article"),title=document.createElement("div"),answer=document.createElement("p");title.className="question";title.textContent=question;answer.className="answer";answer.textContent="Finding relevant policy sections…";article.append(title,answer);chat.append(article);
+try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,history:previous})});const d=await r.json();if(!r.ok)throw Error(d.error);answer.textContent=d.answer;
+const mode=document.createElement("div");mode.className="muted";mode.textContent=d.mode==="llm"?"Language model answer":"Local extractive answer";article.append(mode);
+for(const s of d.sources){const detail=document.createElement("details"),summary=document.createElement("summary"),p=document.createElement("p");summary.textContent="["+s.id+"] "+s.title+" · p. "+s.page+(s.section?" · Section "+s.section:"");p.textContent=s.excerpt;detail.append(summary,p);article.append(detail)}previous=question;
+}catch(err){answer.textContent=err.message||"Unable to reach the application."}finally{send.disabled=false;q.focus()}};
+</script></body></html>
+

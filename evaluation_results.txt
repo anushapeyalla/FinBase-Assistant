@@ -1,0 +1,56 @@
+[
+  {
+    "question": "What is the minimum age for a personal loan?",
+    "retrieval_hit": true,
+    "answer_phrase_match": true,
+    "answer": "Minimum Age: 21 years completed at the date of loan application submission. [1]",
+    "sources": [
+      "sample_5.pdf"
+    ]
+  },
+  {
+    "question": "What is the daily UPI limit?",
+    "retrieval_hit": true,
+    "answer_phrase_match": true,
+    "answer": "Section 1: UPI Limits and 24-Hour Security Cooling Period Standard Daily UPI Limit: Up to \u20b91,00,000 per calendar day across peer-to-peer (P2P) transfers. [1]",
+    "sources": [
+      "sample_2.pdf"
+    ]
+  },
+  {
+    "question": "What is the minimum holding period for fixed deposit interest?",
+    "retrieval_hit": true,
+    "answer_phrase_match": true,
+    "answer": "7-Day Minimum Holding Rule: If a Fixed Deposit is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations. [1]",
+    "sources": [
+      "sample_1.pdf"
+    ]
+  },
+  {
+    "question": "Does the digital savings account have a minimum balance requirement?",
+    "retrieval_hit": true,
+    "answer_phrase_match": true,
+    "answer": "Section 1: Account Features and Minimum Balance Terms Zero Minimum Balance: The FinBase Digital Savings Account operates on a 100% zero-balance structure. [1]",
+    "sources": [
+      "sample_4.pdf"
+    ]
+  },
+  {
+    "question": "What is the Neo credit card foreign currency markup?",
+    "retrieval_hit": true,
+    "answer_phrase_match": true,
+    "answer": "Foreign Currency Markup: 3.50% on all cross-border and foreign currency transactions. [2]",
+    "sources": [
+      "sample_3.pdf"
+    ]
+  },
+  {
+    "question": "Who won the lunar cheese championship?",
+    "retrieval_hit": true,
+    "answer_phrase_match": true,
+    "answer": "I could not find enough information in the provided documents to answer this question.",
+    "sources": []
+  }
+]
+Retrieval hits: 6/6
+Answer phrase matches: 6/6
