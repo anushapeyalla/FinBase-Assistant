@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: finbase-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: HOST=0.0.0.0 python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: FINBASE_MODE
+        value: local
+    healthCheckPath: /health
